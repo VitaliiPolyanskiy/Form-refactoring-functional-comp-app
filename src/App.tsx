@@ -5,7 +5,7 @@ export default function App(){
   return (
     <div className="container">
       <div className="card">
-        <Header title="Форма — функциональные компоненты" subtitle="React + TypeScript + Vite" />
+        <Header title="Форма — функціональні компоненти" subtitle="React + TypeScript + Vite" />
         <div className="separator" />
         <StudentForm />
       </div>

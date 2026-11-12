@@ -7,9 +7,9 @@ import RatingField from './RatingField';
 
 export default function StudentForm() {
 
-  // useRef - это хук, который создаёт объект-ссылку (ref)
-  // ref - это постоянный объект, который не меняется между рендерами
-  // Если ref передать в JSX — React заполнит current DOM-элементом
+  // useRef - це хук, який створює об'єкт-посилання (ref)
+  // ref - це постійний об'єкт, який не змінюється між рендерами
+  // Якщо ref передати в JSX — React заповнить current DOM-елементом
   
   const nameRef = useRef<any>(null);
   const surnameRef = useRef<any>(null);
@@ -33,16 +33,24 @@ export default function StudentForm() {
     if (!valid) {
       Swal.fire({
         icon: 'error',
-        title: 'Ошибка',
-        text: 'Пожалуйста исправьте ошибки в форме',
+        title: 'Помилка',
+        text: 'Будь ласка, виправте помилки у формі',
       });
       return;
     }
 
     Swal.fire({
-      title: 'Данные студента',
-      html: `<b>Имя:</b> ${name}<br/><b>Фамилия:</b> ${surname}<br/><b>Возраст:</b> ${age}<br/><b>Рейтинг:</b> ${rating}`,
+      title: 'Дані студента',
+      html: `
+        <div style="text-align: left; font-size: 16px;">
+          <b>Ім'я:</b> ${name}<br/>
+          <b>Прізвище:</b> ${surname}<br/>
+          <b>Вік:</b> ${age}<br/>
+          <b>Рейтинг:</b> ${rating}
+        </div>
+      `,
       icon: 'info',
+      confirmButtonColor: '#4b9ce2'
     });
   };
 
@@ -53,8 +61,8 @@ export default function StudentForm() {
       <AgeField ref={ageRef} value="0" />
       <RatingField ref={ratingRef} value="0" />
 
-      <div style={{ marginTop: 12 }}>
-        <button type="submit">Отправить</button>
+      <div style={{ marginTop: 16 }}>
+        <button type="submit">Надіслати</button>
       </div>
     </form>
   );

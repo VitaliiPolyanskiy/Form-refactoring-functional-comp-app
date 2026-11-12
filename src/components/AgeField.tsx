@@ -7,12 +7,12 @@ export interface AgeFieldHandle {
   getValidity: () => boolean;
 }
 
-// Обычный функциональный компонент не может получать ref.
-// Чтобы разрешить это — используется forwardRef.
-// Это функция-обёртка (Higher-Order Function), с помощью 
-// которой React позволяет передавать ref внутрь дочернего компонента.
-// forwardRef — это функция, которая принимает компонент и возвращает 
-// новый компонент, способный принимать ref от родителя
+// Звичайний функціональний компонент не може отримувати ref.
+// Щоб дозволити це — використовується forwardRef.
+// Це функція-обгортка (Higher-Order Function), за допомогою 
+// якої React дозволяє передавати ref всередину дочірнього компонента.
+// forwardRef — це функція, яка приймає компонент і повертає 
+// новий компонент, здатний приймати ref від батьківського компонента
 
 const AgeField = forwardRef<AgeFieldHandle, Props>(({ value }, ref) => {
   const validate = (v: string) => Number(v) > 0;
@@ -21,7 +21,7 @@ const AgeField = forwardRef<AgeFieldHandle, Props>(({ value }, ref) => {
   const [state, setState] = useState({
     value,
     valid: initialValid,
-    error: initialValid ? '' : 'Возраст должен быть больше 0',
+    error: initialValid ? '' : 'Вік має бути більшим за 0',
   });
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -30,14 +30,14 @@ const AgeField = forwardRef<AgeFieldHandle, Props>(({ value }, ref) => {
     setState({
       value: v,
       valid: ok,
-      error: ok ? '' : 'Возраст должен быть больше 0',
+      error: ok ? '' : 'Вік має бути більшим за 0',
     });
   };
 
-  // Этот хук позволяет явно указать, какие методы или свойства 
-  // будут доступны родительскому компоненту через ref.
-  // Он превращает компонент в объект с методами, как у классового.
-  // Работает только с forwardRef
+  // Цей хук дозволяє явно вказати, які методи або властивості 
+  // будуть доступні батьківському компоненту через ref.
+  // Він перетворює компонент на об'єкт з методами, як у класового.
+  // Працює тільки разом з forwardRef
 
   useImperativeHandle(ref, () => ({
     getValue: () => state.value,
@@ -46,7 +46,7 @@ const AgeField = forwardRef<AgeFieldHandle, Props>(({ value }, ref) => {
 
   return (
     <div className="field">
-      <label>Возраст</label>
+      <label>Вік</label>
       <input
         type="number"
         value={state.value}
